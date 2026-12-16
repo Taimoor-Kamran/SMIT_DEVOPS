@@ -413,3 +413,34 @@ Each line runs as a separate bash command — like a small Bash script (`Phase_3
 > ⚠️ Lines inside the block must be indented **more** than the key (`run:`).
 
 ---
+
+## Anchors and Aliases (Reuse)
+
+Don't repeat yourself! YAML can **save a block** and **reuse** it.
+
+| Symbol | Name | Meaning |
+|--------|------|---------|
+| `&name` | Anchor | "Save this block as `name`" |
+| `*name` | Alias | "Paste the saved block here" |
+| `<<: *name` | Merge | "Copy all keys from the saved block, then I can add/override" |
+
+```yaml
+defaults: &default_settings
+  restart: always
+  network: app-net
+
+web:
+  <<: *default_settings      # copies restart + network
+  image: nginx
+
+api:
+  <<: *default_settings
+  image: node:20
+  restart: on-failure        # overrides the copied value
+```
+
+> 💡 This is popular in **Docker Compose** and **GitLab CI**.
+> **GitHub Actions** supports anchors `&` and aliases `*` (added in 2025), but **not** the `<<:` merge key.
+> Many teams still avoid them in workflows for readability — use them only when they really save repetition.
+
+---
