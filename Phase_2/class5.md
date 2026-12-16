@@ -377,3 +377,39 @@ steps:
 > 💡 **Trick:** the key after `- ` and the keys below it must start in the **same column**.
 
 ---
+
+## Multi-line Strings
+
+When you need many lines of text (like many shell commands), YAML gives you two symbols:
+
+| Symbol | Name | What it does |
+|--------|------|-------------|
+| **`|`** | Literal block | **Keeps new lines** exactly as written |
+| **`>`** | Folded block | **Joins lines into one line** with spaces |
+
+```yaml
+literal: |
+  Line one
+  Line two
+# result: "Line one\nLine two\n"
+
+folded: >
+  This is a long sentence
+  split across lines.
+# result: "This is a long sentence split across lines.\n"
+```
+
+**GitHub Actions uses `|` all the time** to run many commands in one step:
+```yaml
+- name: Install and test
+  run: |
+    npm install
+    npm run build
+    npm test
+```
+
+Each line runs as a separate bash command — like a small Bash script (`Phase_3`).
+
+> ⚠️ Lines inside the block must be indented **more** than the key (`run:`).
+
+---
