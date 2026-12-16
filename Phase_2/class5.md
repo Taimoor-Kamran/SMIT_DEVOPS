@@ -25,3 +25,35 @@
 20. [Quick Reference](#quick-reference)
 
 ---
+
+## What is YAML?
+
+**YAML** stands for **"YAML Ain't Markup Language"** (a joke name; it used to mean "Yet Another Markup Language").
+
+It is a **human-friendly text format for writing data and configuration**. You describe *what you want*, and a tool (GitHub Actions, Docker, Kubernetes...) reads the file and does the work.
+
+| Fact | Detail |
+|------|--------|
+| File extension | `.yml` or `.yaml` (both are the same) |
+| Purpose | Configuration files and data |
+| Structure is shown by | **Indentation (spaces)** — not brackets `{}` |
+| Case sensitive? | ✅ Yes — `Name` and `name` are different keys |
+| Can it run code? | ❌ No — YAML only **describes** things; the tool reads it and acts |
+
+**Simple analogy:**
+YAML is like a **filled-in form** or a **shopping list**. It doesn't cook the food — it just tells the cook (GitHub Actions) exactly what to make.
+
+```yaml
+# A YAML file about a student
+name: Ali
+age: 21
+course: DevOps
+skills:
+  - Linux
+  - Git
+  - Docker
+```
+
+Even without learning YAML, you can read this. That is why DevOps tools love it.
+
+---
