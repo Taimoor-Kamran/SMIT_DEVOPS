@@ -265,3 +265,54 @@ on:
 > ⚠️ Every `-` in the same list must be at the **same indentation**.
 
 ---
+
+## Objects (Maps / Dictionaries)
+
+An **object** (also called **map** or **dictionary**) groups related key-value pairs under one parent key. You create it with **indentation**.
+
+```yaml
+student:          # parent key
+  name: Ali       # child keys (indented 2 spaces)
+  age: 21
+  city: Karachi
+```
+
+Same object in **one line** (flow style):
+```yaml
+student: {name: Ali, age: 21, city: Karachi}
+```
+
+**Simple analogy:** An object is like a **student ID card** — one card, with many labelled fields on it.
+
+```
+ student ─┬─ name: Ali
+          ├─ age: 21
+          └─ city: Karachi
+```
+
+Objects can be **nested** (an object inside an object):
+```yaml
+server:
+  name: web-01
+  location:
+    country: Pakistan
+    city: Karachi
+```
+
+**GitHub Actions example** — `jobs` is an object, `build` is an object inside it:
+```yaml
+jobs:
+  build:
+    runs-on: ubuntu-latest
+```
+
+### List vs Object — the quick difference
+
+| | List | Object |
+|---|------|--------|
+| Symbol | `- item` | `key: value` |
+| Order matters? | ✅ Yes | Not really |
+| Access by | Position (1st, 2nd...) | Name (key) |
+| Real example | `branches`, `steps` | `jobs`, `env`, `with` |
+
+---
