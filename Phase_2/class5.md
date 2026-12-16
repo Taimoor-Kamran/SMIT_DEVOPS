@@ -885,3 +885,100 @@ git push
 - ✅ Keys of the same step must start in the **same column**
 
 ---
+
+## Quick Reference
+
+### YAML Cheat Sheet
+
+```yaml
+# Comment
+key: value                      # key-value pair (string)
+number: 42                      # integer
+decimal: 3.14                   # float
+enabled: true                   # boolean
+empty: null                     # null (or ~)
+quoted: "3.10"                  # force string
+
+list:                           # list (block style)
+  - one
+  - two
+inline_list: [one, two]         # list (flow style)
+
+object:                         # object / map
+  key1: value1
+  key2: value2
+inline_object: {key1: value1}   # object (flow style)
+
+list_of_objects:
+  - name: Ali
+    age: 21
+  - name: Sara
+    age: 22
+
+keep_lines: |                   # multi-line, keeps new lines
+  line 1
+  line 2
+fold_lines: >                   # multi-line, joined into one line
+  long text
+  continues here
+
+base: &base                     # anchor (save)
+  a: 1
+copy:
+  <<: *base                     # merge (reuse)
+  b: 2
+```
+
+### GitHub Actions Skeleton
+
+```yaml
+name: My Workflow
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+env:
+  APP: my-app
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run commands
+        run: |
+          echo "Hello $APP"
+```
+
+### Useful Commands
+
+| Command | What it does |
+|---------|-------------|
+| `yamllint file.yml` | Check YAML for errors and style |
+| `python3 -c "import yaml; yaml.safe_load(open('file.yml'))"` | Quick "is this valid YAML?" test |
+| `mkdir -p .github/workflows` | Create the workflows folder |
+
+### Key Terms Glossary
+
+| Term | Meaning |
+|------|---------|
+| YAML | Human-friendly format for config files |
+| Key-value pair | `name: Ali` — a name and its value |
+| Scalar | A single value (string, number, boolean, null) |
+| List / Array / Sequence | Ordered items starting with `- ` |
+| Object / Map / Dictionary | Group of key-value pairs under one key |
+| Indentation | Spaces at the start of a line that show structure |
+| Block style | Multi-line YAML using indentation |
+| Flow style | One-line YAML using `[ ]` and `{ }` |
+| Literal block `|` | Multi-line string that keeps new lines |
+| Folded block `>` | Multi-line string joined into one line |
+| Anchor `&` / Alias `*` | Save a block and reuse it |
+| Workflow | A YAML file in `.github/workflows/` |
+| Job | A group of steps that runs on one runner |
+| Step | One command (`run`) or action (`uses`) |
+| Expression `${{ }}` | A value GitHub calculates before running |
+| Secret | A hidden value (password/token) stored in repo settings |
+| Matrix | Run one job many times with different values |
+| yamllint | A tool that checks YAML files |
+
+---
