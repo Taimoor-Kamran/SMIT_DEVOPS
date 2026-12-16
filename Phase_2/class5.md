@@ -186,3 +186,28 @@ answer: "yes"       # ✅ string "yes"
 > Always quote version numbers: `python-version: "3.10"`
 
 ---
+
+## Strings and Quotes
+
+You usually don't need quotes, but there are 3 styles:
+
+| Style | Example | When to use |
+|-------|---------|-------------|
+| No quotes | `name: Ali Khan` | Normal simple text |
+| Single quotes `' '` | `msg: 'Hello $USER'` | Text is taken **exactly as written** |
+| Double quotes `" "` | `msg: "Line1\nLine2"` | Allows escape codes like `\n` (new line), `\t` (tab) |
+
+**You MUST use quotes when the value:**
+- Contains `: ` (colon + space) → `title: "Note: read this"`
+- Starts with a special character: `*`, `&`, `!`, `@`, `` ` ``, `{`, `[`, `%`, `#`
+- Should stay a string but looks like a number/boolean → `"3.10"`, `"yes"`, `"on"`
+
+```yaml
+title: "DevOps: Class 5"       # has ": " inside → quotes needed
+pattern: "*.md"                # starts with * → quotes needed
+cron: "0 9 * * 1"              # has * → quotes needed
+```
+
+> 💡 **Beginner rule:** if you're not sure, **add double quotes**. It is never wrong for a string.
+
+---
