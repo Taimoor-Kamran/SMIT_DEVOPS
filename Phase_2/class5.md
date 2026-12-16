@@ -211,3 +211,20 @@ cron: "0 9 * * 1"              # has * → quotes needed
 > 💡 **Beginner rule:** if you're not sure, **add double quotes**. It is never wrong for a string.
 
 ---
+
+## Comments
+
+Anything after `#` is a **comment** — ignored by the tool, useful for humans.
+
+```yaml
+# This whole line is a comment
+name: CI Pipeline   # comment at the end of a line
+
+# runs-on: windows-latest   ← "commented out", so it is switched off
+runs-on: ubuntu-latest
+```
+
+> 💡 YAML has **no multi-line comment**. Put `#` on every line.
+> In VS Code, select lines and press **Ctrl + /** to comment/uncomment them all.
+
+---
