@@ -804,3 +804,84 @@ git push
 | Password in the file | `password: abc123` | `${{ secrets.PASSWORD }}` |
 
 ---
+
+## Incident: Workflow Not Running Because of a YAML Error
+
+### The situation
+You push a new workflow file. You open the **Actions** tab and see:
+
+```
+❌ Invalid workflow file: .github/workflows/ci.yml#L12
+   You have an error in your yaml syntax on line 12
+```
+
+No jobs ran at all — the PR checks are stuck.
+
+### The broken file
+```yaml
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+         python-version: 3.10
+      - name: Test
+      run: pytest
+```
+
+### Step 1 — Read the error message
+GitHub tells you the **line number**. Go to that line — the mistake is on it or on the line just above.
+
+### Step 2 — Check the file locally
+```bash
+yamllint .github/workflows/ci.yml
+```
+The output looks something like this:
+```
+  10:10  error  wrong indentation: expected 10 but found 9  (indentation)
+  12:7   error  syntax error: expected <block end>, but found '?'
+```
+
+### Step 3 — Find the 3 bugs
+
+| Line | Problem | Fix |
+|------|---------|-----|
+| 10 | `python-version` has 9 spaces (not lined up) | Use 10 spaces (2 more than `with:`) |
+| 10 | `3.10` becomes the number `3.1` | Quote it: `"3.10"` |
+| 12 | `run` is not lined up with `name` | Indent it to match `name` |
+
+### Step 4 — The fixed file
+```yaml
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Test
+        run: pytest
+```
+
+### Step 5 — Push the fix
+```bash
+yamllint .github/workflows/ci.yml        # no output = no errors
+git add .github/workflows/ci.yml
+git commit -m "Fix YAML indentation in CI workflow"
+git push
+```
+
+### Lessons learned
+- ✅ Always check YAML **before** pushing (`yamllint` or the VS Code YAML extension)
+- ✅ Read the **line number** in the error
+- ✅ Quote version numbers
+- ✅ Keys of the same step must start in the **same column**
+
+---
