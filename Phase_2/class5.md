@@ -145,3 +145,44 @@ name: CI Pipeline        # The workflow's name shown in the Actions tab
 ```
 
 ---
+
+## Data Types
+
+YAML guesses the type of a value automatically:
+
+| Type | Example | Notes |
+|------|---------|-------|
+| **String** (text) | `name: Ali` | Most values are strings |
+| **Integer** (whole number) | `age: 21` | |
+| **Float** (decimal) | `price: 99.5` | |
+| **Boolean** (true/false) | `active: true` | `true` / `false` (lowercase is safest) |
+| **Null** (nothing) | `middle_name: null` or `middle_name: ~` | Means "no value" |
+| **Date** | `joined: 2026-12-16` | ISO format |
+
+```yaml
+name: Ali          # string
+age: 21            # integer
+gpa: 3.7           # float
+is_enrolled: true  # boolean
+nickname: null     # null
+```
+
+### Forcing a type with quotes
+
+Sometimes YAML guesses wrong. Put **quotes** around it to force a **string**:
+
+```yaml
+version: 3.10       # ❌ becomes the number 3.1 (the 0 is lost!)
+version: "3.10"     # ✅ string "3.10"
+
+zip: 01234          # ⚠️ may be read as a number
+zip: "01234"        # ✅ string
+
+answer: yes         # ⚠️ older YAML tools read this as boolean true
+answer: "yes"       # ✅ string "yes"
+```
+
+> ⚠️ **Real GitHub Actions trap:** `python-version: 3.10` installs **Python 3.1**, not 3.10!
+> Always quote version numbers: `python-version: "3.10"`
+
+---
