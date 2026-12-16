@@ -699,3 +699,90 @@ jobs:
 ```
 
 ---
+
+## Lab: Build a Complete Workflow Step by Step
+
+**Goal:** Create a workflow that uses every YAML feature from this class.
+
+### Step 1 — Create the file
+```bash
+mkdir -p .github/workflows
+touch .github/workflows/yaml-practice.yml
+```
+
+### Step 2 — Paste this workflow
+```yaml
+name: YAML Practice                       # string
+
+on:                                       # object
+  push:
+    branches: [main]                      # list (flow style)
+  workflow_dispatch:                      # manual button
+
+env:                                      # object of variables
+  COURSE: DevOps
+  BATCH: "12"                             # quoted so it stays a string
+
+jobs:
+  hello:
+    runs-on: ubuntu-latest
+    steps:                                # list of objects
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Print variables
+        run: |                            # multi-line string
+          echo "Course: $COURSE"
+          echo "Batch:  $BATCH"
+          echo "Run by: ${{ github.actor }}"
+
+  matrix-demo:
+    needs: hello                          # runs after "hello"
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        tool: [git, docker, python3]      # list → 3 jobs
+    steps:
+      - name: Check ${{ matrix.tool }}
+        run: ${{ matrix.tool }} --version
+
+  main-only:
+    needs: matrix-demo
+    if: github.ref == 'refs/heads/main'   # condition
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "This only runs on main ✅"
+```
+
+### Step 3 — Check the YAML before pushing
+```bash
+# Option 1: yamllint (a YAML checker)
+sudo apt install yamllint -y
+yamllint .github/workflows/yaml-practice.yml
+
+# Option 2: Python (prints an error if the YAML is broken)
+python3 -c "import yaml; yaml.safe_load(open('.github/workflows/yaml-practice.yml')); print('YAML OK')"
+```
+
+> yamllint may also show **warnings** like `missing document start "---"` or `truthy value should be one of [false, true]` (for `on:`).
+> These are style warnings, not errors — GitHub Actions still accepts the file.
+
+### Step 4 — Commit and push
+```bash
+git add .github/workflows/yaml-practice.yml
+git commit -m "Add YAML practice workflow"
+git push
+```
+
+### Step 5 — Watch it run
+1. Open your repo on GitHub → **Actions** tab
+2. Click **YAML Practice** → open the latest run
+3. You should see: `hello` → 3 `matrix-demo` jobs → `main-only`
+4. Click a job and expand a step to see its log
+
+### Step 6 — Break it on purpose (learn the errors)
+- Replace 2 spaces with a **tab** before `runs-on` → push → read the error
+- Remove the space in `name:Checkout` → what happens?
+- Change `BATCH: "12"` to `BATCH: 12` → does it still work? (yes — env values become text anyway)
+
+---
