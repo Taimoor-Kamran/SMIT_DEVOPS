@@ -630,3 +630,72 @@ Inside `${{ }}` GitHub calculates a value **before** the step runs.
 > ⚠️ Like AWS access keys (`AWS/`), a leaked secret must be **rotated immediately**.
 
 ---
+
+## Matrix, Conditions and Job Dependencies
+
+### Matrix — run one job with many values
+
+`matrix` is an **object of lists**. GitHub runs the job once for every combination.
+
+```yaml
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        node: ["18", "20"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm test
+```
+
+```
+ 2 OS × 2 Node versions = 4 jobs run in parallel
+   ubuntu + 18   ubuntu + 20   windows + 18   windows + 20
+```
+
+### `if` — run only when a condition is true
+
+```yaml
+- name: Deploy
+  if: github.ref == 'refs/heads/main'      # only on the main branch
+  run: echo "Deploying..."
+
+- name: Tell us it failed
+  if: failure()                            # only if an earlier step failed
+  run: echo "Something broke!"
+```
+
+### `needs` — job order
+
+Jobs run **in parallel** by default. `needs` makes one job wait for another:
+
+```yaml
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "building"
+
+  test:
+    needs: build                 # waits for build
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "testing"
+
+  deploy:
+    needs: [build, test]         # list: waits for both
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "deploying"
+```
+
+```
+ build ──► test ──► deploy
+```
+
+---
