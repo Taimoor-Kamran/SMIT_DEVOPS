@@ -57,3 +57,33 @@ skills:
 Even without learning YAML, you can read this. That is why DevOps tools love it.
 
 ---
+
+## Where is YAML Used in DevOps?
+
+Almost every modern DevOps tool uses YAML for its configuration:
+
+| Tool | YAML file | What it describes |
+|------|-----------|-------------------|
+| **GitHub Actions** | `.github/workflows/ci.yml` | CI/CD pipelines (Class 4 + this class) |
+| **Docker Compose** | `docker-compose.yml` / `compose.yaml` | Multiple containers that run together |
+| **Kubernetes** | `deployment.yaml`, `service.yaml` | Pods, deployments, services |
+| **Ansible** | `playbook.yml` | Server setup automation |
+| **GitLab CI** | `.gitlab-ci.yml` | GitLab pipelines |
+| **Azure Pipelines** | `azure-pipelines.yml` | Azure DevOps pipelines |
+| **AWS CloudFormation** | `template.yaml` | AWS infrastructure as code |
+| **Helm** | `values.yaml` | Kubernetes app settings |
+| **Prometheus** | `prometheus.yml` | Monitoring config |
+
+```
+   Learn YAML once
+         │
+   ┌─────┼──────────┬──────────────┬─────────────┐
+   ▼     ▼          ▼              ▼             ▼
+ GitHub  Docker   Kubernetes    Ansible     CloudFormation
+ Actions Compose
+```
+
+> 💡 YAML is a **core DevOps skill**. If you can read and write YAML confidently, every tool above becomes much easier.
+> In this class we focus on **GitHub Actions**, but the same rules work everywhere.
+
+---
