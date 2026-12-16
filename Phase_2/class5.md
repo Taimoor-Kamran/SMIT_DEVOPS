@@ -316,3 +316,64 @@ jobs:
 | Real example | `branches`, `steps` | `jobs`, `env`, `with` |
 
 ---
+
+## Nesting: Lists of Objects and Objects of Lists
+
+Real config files mix lists and objects. This is the part beginners find hardest — take it slowly.
+
+### List of objects
+
+Each `-` starts a **new object**. The keys of that object line up under the first key.
+
+```yaml
+students:
+  - name: Ali        # object 1 starts with "-"
+    age: 21          # same object (lined up with "name")
+  - name: Sara       # object 2
+    age: 22
+```
+
+```
+ students (list)
+   ├─ [0] { name: Ali,  age: 21 }
+   └─ [1] { name: Sara, age: 22 }
+```
+
+**This is exactly how `steps` work in GitHub Actions** — each step is an object in a list:
+```yaml
+steps:
+  - name: Checkout code              # step 1
+    uses: actions/checkout@v4
+
+  - name: Say hello                  # step 2
+    run: echo "Hello SMIT"
+```
+
+### Object containing lists
+
+```yaml
+team:
+  developers:
+    - Ali
+    - Sara
+  devops:
+    - Ahmed
+```
+
+### Common indentation mistake
+
+```yaml
+# ❌ Wrong — "uses" is not lined up with "name", so YAML thinks it is something else
+steps:
+  - name: Checkout code
+  uses: actions/checkout@v4
+
+# ✅ Correct — "uses" lines up exactly with "name"
+steps:
+  - name: Checkout code
+    uses: actions/checkout@v4
+```
+
+> 💡 **Trick:** the key after `- ` and the keys below it must start in the **same column**.
+
+---
