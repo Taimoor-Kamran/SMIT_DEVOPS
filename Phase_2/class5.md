@@ -565,3 +565,68 @@ on:
 ```
 
 ---
+
+## Variables, Secrets and Expressions in GitHub Actions
+
+### 1. `env` — environment variables (written in the YAML)
+
+`env` is an **object**. You can set it at 3 levels:
+
+```yaml
+env:                         # level 1: whole workflow
+  APP_NAME: smit-app
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:                     # level 2: this job only
+      NODE_ENV: production
+    steps:
+      - name: Print variables
+        env:                 # level 3: this step only
+          GREETING: Hello
+        run: echo "$GREETING from $APP_NAME in $NODE_ENV"
+```
+
+> The inner level wins if the same name is set twice (step > job > workflow).
+
+### 2. Expressions `${{ }}`
+
+Inside `${{ }}` GitHub calculates a value **before** the step runs.
+
+| Expression | Gives you |
+|-----------|-----------|
+| `${{ env.APP_NAME }}` | An env variable |
+| `${{ secrets.DOCKER_PASSWORD }}` | A secret |
+| `${{ vars.REGION }}` | A repository variable (not secret) |
+| `${{ github.actor }}` | Who triggered the run |
+| `${{ github.ref_name }}` | Branch name, e.g. `main` |
+| `${{ github.sha }}` | Commit ID |
+| `${{ runner.os }}` | `Linux`, `Windows`, `macOS` |
+| `${{ matrix.node }}` | The current matrix value |
+
+```yaml
+- name: Show info
+  run: echo "Run by ${{ github.actor }} on branch ${{ github.ref_name }}"
+```
+
+### 3. Secrets — for passwords and tokens
+
+**Never** write passwords in YAML — the file is in Git and everyone can see it!
+
+**Add a secret:** Repo → **Settings** → **Secrets and variables** → **Actions** → **New repository secret**
+
+```yaml
+- name: Login to Docker Hub
+  run: echo "${{ secrets.DOCKER_PASSWORD }}" | docker login -u "${{ secrets.DOCKER_USERNAME }}" --password-stdin
+```
+
+| | `env` | `vars` | `secrets` |
+|---|-------|--------|-----------|
+| Where defined | In the YAML file | Repo Settings | Repo Settings |
+| Visible in logs | Yes | Yes | ❌ Hidden as `***` |
+| Use for | Normal settings | Non-secret shared settings | Passwords, tokens, keys |
+
+> ⚠️ Like AWS access keys (`AWS/`), a leaked secret must be **rotated immediately**.
+
+---
