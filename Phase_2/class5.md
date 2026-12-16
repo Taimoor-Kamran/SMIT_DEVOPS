@@ -117,3 +117,31 @@ student:
 > Install the **"YAML" extension by Red Hat** — it underlines mistakes in red as you type.
 
 ---
+
+## Key-Value Pairs (Variables)
+
+The most basic thing in YAML is a **key-value pair**: `key: value`
+
+```yaml
+name: Ali            # key = name, value = Ali
+city: Karachi
+batch: 12
+```
+
+Think of it like a **variable** in Bash (`Phase_3`):
+
+| Bash | YAML |
+|------|------|
+| `NAME="Ali"` | `name: Ali` |
+| `echo $NAME` | The tool reads `name` and uses `Ali` |
+
+**Rules for keys:**
+- Usually lowercase, with `-` or `_` for spaces: `runs-on`, `node_version`
+- No space between the key and the colon: `name:` ✅ `name :` ⚠️ (avoid)
+
+**Real GitHub Actions example:**
+```yaml
+name: CI Pipeline        # The workflow's name shown in the Actions tab
+```
+
+---
