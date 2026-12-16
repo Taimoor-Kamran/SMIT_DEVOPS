@@ -444,3 +444,40 @@ api:
 > Many teams still avoid them in workflows for readability — use them only when they really save repetition.
 
 ---
+
+## YAML vs JSON
+
+YAML and JSON store the **same data** — YAML is just easier for humans to read.
+
+**YAML:**
+```yaml
+student:
+  name: Ali
+  age: 21
+  skills:
+    - Linux
+    - Git
+```
+
+**Same data in JSON:**
+```json
+{
+  "student": {
+    "name": "Ali",
+    "age": 21,
+    "skills": ["Linux", "Git"]
+  }
+}
+```
+
+| | YAML | JSON |
+|---|------|------|
+| Structure | Indentation | `{ }` and `[ ]` |
+| Quotes on keys | Not needed | Required |
+| Comments | ✅ `#` | ❌ Not allowed |
+| Readability | Very easy | OK |
+| Used for | Config files (CI/CD, K8s) | APIs, AWS IAM policies (`AWS/`) |
+
+> 💡 Every JSON file is also valid YAML! YAML is a "superset" of JSON.
+
+---
