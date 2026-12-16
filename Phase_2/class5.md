@@ -228,3 +228,40 @@ runs-on: ubuntu-latest
 > In VS Code, select lines and press **Ctrl + /** to comment/uncomment them all.
 
 ---
+
+## Lists (Arrays)
+
+A **list** is many values under one key. Each item starts with **`- `** (dash + space).
+
+```yaml
+fruits:
+  - apple
+  - banana
+  - mango
+```
+
+Same list in **one line** (called "flow style", like JSON):
+```yaml
+fruits: [apple, banana, mango]
+```
+
+**Simple analogy:** A list is like a **shopping list** — items one after another, in order.
+
+**GitHub Actions example — run on push to two branches:**
+```yaml
+on:
+  push:
+    branches:
+      - main
+      - develop
+```
+or the short way:
+```yaml
+on:
+  push:
+    branches: [main, develop]
+```
+
+> ⚠️ Every `-` in the same list must be at the **same indentation**.
+
+---
