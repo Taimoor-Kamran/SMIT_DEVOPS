@@ -87,3 +87,33 @@ Almost every modern DevOps tool uses YAML for its configuration:
 > In this class we focus on **GitHub Actions**, but the same rules work everywhere.
 
 ---
+
+## YAML Golden Rules
+
+Remember these 6 rules and you'll avoid 90% of errors:
+
+| # | Rule | Example |
+|---|------|---------|
+| 1 | Use **spaces**, never **tabs** | Tabs cause an error immediately |
+| 2 | Indentation must be **consistent** (2 spaces is the standard) | `  name: x` |
+| 3 | A **space after the colon** `:` is required | `name: Ali` ✅ `name:Ali` ❌ |
+| 4 | A **space after the dash** `-` in lists | `- Linux` ✅ `-Linux` ❌ |
+| 5 | Keys are **case sensitive** | `Name` ≠ `name` |
+| 6 | Keys must be **unique** at the same level | Two `name:` keys in one block = problem |
+
+```yaml
+# ✅ Correct
+student:
+  name: Ali
+  age: 21
+
+# ❌ Wrong — "age" is indented with 3 spaces, not 2
+student:
+  name: Ali
+   age: 21
+```
+
+> 💡 **VS Code tip:** at the bottom-right, make sure it says **"Spaces: 2"** for YAML files.
+> Install the **"YAML" extension by Red Hat** — it underlines mistakes in red as you type.
+
+---
