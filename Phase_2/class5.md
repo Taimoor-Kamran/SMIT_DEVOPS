@@ -982,3 +982,5 @@ jobs:
 | yamllint | A tool that checks YAML files |
 
 ---
+
+*End of Class 5*
