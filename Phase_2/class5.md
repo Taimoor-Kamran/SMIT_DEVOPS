@@ -481,3 +481,87 @@ student:
 > 💡 Every JSON file is also valid YAML! YAML is a "superset" of JSON.
 
 ---
+
+## YAML in GitHub Actions — Line by Line
+
+Let's read a real workflow and label every YAML type used:
+
+```yaml
+name: CI Pipeline                    # key: string
+
+on:                                  # object (the triggers)
+  push:
+    branches: [main]                 # list (flow style)
+  pull_request:
+    branches: [main]
+  workflow_dispatch:                 # manual "Run workflow" button (no value needed)
+
+jobs:                                # object of jobs
+  build:                             # job id (object)
+    name: Build and Test             # string
+    runs-on: ubuntu-latest           # string — which machine runs the job
+
+    steps:                           # LIST of step objects
+      - name: Checkout code          # step 1 (object in a list)
+        uses: actions/checkout@v4    # use a ready-made action
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:                        # object — inputs for the action
+          node-version: "20"         # quoted string
+
+      - name: Install and test
+        run: |                       # multi-line string
+          npm install
+          npm test
+```
+
+### The structure as a tree
+
+```
+workflow
+├── name
+├── on ─────────── push / pull_request / workflow_dispatch
+└── jobs
+    └── build
+        ├── name
+        ├── runs-on
+        └── steps (list)
+            ├── [0] name + uses
+            ├── [1] name + uses + with
+            └── [2] name + run
+```
+
+### Most-used GitHub Actions keys
+
+| Key | YAML type | Meaning |
+|-----|-----------|---------|
+| `name` | string | Name of the workflow / job / step |
+| `on` | object/list | What triggers the workflow |
+| `jobs` | object | All jobs in the workflow |
+| `runs-on` | string | Runner OS: `ubuntu-latest`, `windows-latest`, `macos-latest` |
+| `steps` | list | Ordered steps of a job |
+| `uses` | string | Use an action: `owner/repo@version` |
+| `run` | string | Shell command(s) to run |
+| `with` | object | Inputs for an action |
+| `env` | object | Environment variables |
+| `needs` | string/list | Wait for other jobs first |
+| `if` | string | Run only when a condition is true |
+| `strategy.matrix` | object of lists | Run the job many times with different values |
+
+### Common triggers (`on:`)
+
+```yaml
+on:
+  push:                          # on every push
+    branches: [main]
+    paths:                       # only when these files change
+      - "src/**"
+  pull_request:                  # when a PR is opened/updated
+    branches: [main]
+  schedule:                      # like cron (Phase_1) — time is in UTC
+    - cron: "0 2 * * *"          # every day at 2:00 AM UTC
+  workflow_dispatch:             # manual run button
+```
+
+---
