@@ -786,3 +786,21 @@ git push
 - Change `BATCH: "12"` to `BATCH: 12` → does it still work? (yes — env values become text anyway)
 
 ---
+
+## Common YAML Mistakes
+
+| Mistake | Wrong | Right |
+|---------|-------|-------|
+| Tab instead of spaces | `⇥runs-on: ubuntu-latest` | `    runs-on: ubuntu-latest` |
+| No space after colon | `name:Build` | `name: Build` |
+| No space after dash | `-name: Build` | `- name: Build` |
+| Wrong indentation in a step | `uses` not lined up with `name` | Line them up in the same column |
+| Unquoted version | `python-version: 3.10` | `python-version: "3.10"` |
+| Unquoted special chars | `cron: 0 2 * * *` | `cron: "0 2 * * *"` |
+| Colon inside value | `title: Note: hi` | `title: "Note: hi"` |
+| Duplicate key | Two `steps:` in one job | One `steps:` with all items |
+| Wrong file location | `workflows/ci.yml` | `.github/workflows/ci.yml` |
+| Wrong extension | `ci.yaml.txt` | `ci.yml` or `ci.yaml` |
+| Password in the file | `password: abc123` | `${{ secrets.PASSWORD }}` |
+
+---
